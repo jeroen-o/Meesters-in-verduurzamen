@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meesters in verduurzamen – zelf regelen of alles in één keer</title>
 <meta name="description" content="Woning verduurzamen: bereken het zelf, regel het zelf met een meester, of laat alles in één keer regelen.">
+<meta name="theme-color" content="#1f6b45">
+<link rel="canonical" href="https://meesters-in-verduurzamen.nl/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Delen: LinkedIn, Facebook, WhatsApp, Instagram (DM/bio-link) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meesters in verduurzamen">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="https://meesters-in-verduurzamen.nl/">
+<meta property="og:title" content="Woning verduurzamen: zelf regelen of alles in één keer laten regelen">
+<meta property="og:description" content="Bereken zelf wat isolatie, warmtepomp of zonnepanelen opleveren, regel het met een meester (met kortingscode) of laat alles voor u regelen.">
+<meta property="og:image" content="https://meesters-in-verduurzamen.nl/og-image.jpg">
+<meta property="og:image:secure_url" content="https://meesters-in-verduurzamen.nl/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustratie van een duurzame woning met zonnepanelen, warmtepomp en energielabel A">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Woning verduurzamen: zelf regelen of alles in één keer laten regelen">
+<meta name="twitter:description" content="Bereken het zelf, regel het met een meester of laat alles voor u regelen.">
+<meta name="twitter:image" content="https://meesters-in-verduurzamen.nl/og-image.jpg">
 <style>
   :root{
     --groen:#1f6b45; --groen-d:#154d31; --groen-l:#e8f3ec;
@@ -62,13 +84,15 @@
   .advies h4{margin:0 0 6px;color:var(--groen-d);font-size:1.15rem}
 
   /* Meesters */
-  .meesters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .meesters{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}
   .meester{background:var(--wit);border:1px solid var(--lijn);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
   .meester .vak{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--groen)}
   .meester h3{margin:6px 0 6px;font-size:1.1rem;color:var(--blauw)}
   .meester p{margin:0 0 14px;color:var(--grijs);font-size:.95rem}
   .code{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px dashed var(--groen);border-radius:10px;padding:8px 10px}
-  .code span{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--groen-d)}
+  .code{flex-wrap:wrap;justify-content:center}
+  .code button{width:100%}
+  .code span{font-size:.88rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--groen-d)}
   .code button{border:0;background:var(--groen);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
   .meester .link{margin-top:10px;font-size:.92rem;font-weight:600}
 
@@ -91,6 +115,20 @@
   @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--blauw);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.toon{opacity:1}
+
+  /* Illustraties */
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  .hero-img{width:100%;height:auto;max-width:460px;justify-self:end;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-img{justify-self:center;max-width:360px}}
+  .ico{width:52px;height:52px;border-radius:12px;background:var(--groen-l);display:grid;place-items:center;margin-bottom:12px}
+  .ico svg{width:30px;height:30px}
+  .meester{padding:0;overflow:hidden}
+  .meester .illu{display:block;width:100%;height:auto;background:var(--groen-l);border-bottom:1px solid var(--lijn)}
+  .meester .inhoud{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .kaart-illu{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 14px}
+  .fin{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+  .fin svg{width:150px;height:auto}
+  @media(max-width:640px){.fin{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -110,10 +148,80 @@
 
 <div class="hero">
   <div class="wrap">
+    <div>
     <h1>Uw woning verduurzamen: zelf regelen of alles in één keer laten regelen</h1>
     <p>Kies uw eigen route. Reken eerst zelf uit wat maatregelen kosten en opleveren, schakel daarna zelf een vakman in, of laat het hele traject van advies tot nieuw energielabel voor u regelen.</p>
     <a class="btn btn-oranje" href="#keuzehulp">Welke route past bij mij?</a>
     <a class="btn btn-licht" href="#berekenen">Eerst zelf berekenen</a>
+    </div>
+    <svg class="hero-img" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duurzame woning met zonnepanelen, warmtepomp, isolatie en energielabel A">
+      <circle cx="240" cy="210" r="182" fill="#ffffff" opacity=".10"/>
+      <!-- zon -->
+      <g transform="translate(398 70)">
+        <circle r="30" fill="#f4a340"/>
+        <g stroke="#f4a340" stroke-width="5" stroke-linecap="round">
+          <line x1="0" y1="-44" x2="0" y2="-56"/><line x1="0" y1="44" x2="0" y2="56"/>
+          <line x1="-44" y1="0" x2="-56" y2="0"/><line x1="44" y1="0" x2="56" y2="0"/>
+          <line x1="31" y1="31" x2="40" y2="40"/><line x1="-31" y1="-31" x2="-40" y2="-40"/>
+          <line x1="31" y1="-31" x2="40" y2="-40"/><line x1="-31" y1="31" x2="-40" y2="40"/>
+        </g>
+      </g>
+      <!-- grond -->
+      <ellipse cx="240" cy="352" rx="210" ry="20" fill="#0f3d26" opacity=".45"/>
+      <!-- boom -->
+      <rect x="403" y="282" width="8" height="66" rx="3" fill="#6b4a2b"/>
+      <circle cx="407" cy="270" r="30" fill="#4fae74"/><circle cx="392" cy="286" r="20" fill="#3f9963"/><circle cx="424" cy="288" r="18" fill="#3f9963"/>
+      <!-- huis: isolatie-schil -->
+      <path d="M96 190 L232 86 L368 190 V350 H96 Z" fill="#f4a340" opacity=".9"/>
+      <!-- muur -->
+      <rect x="108" y="186" width="248" height="164" fill="#ffffff"/>
+      <!-- dak -->
+      <path d="M84 196 L232 78 L380 196 L366 206 L232 100 L98 206 Z" fill="#16324f"/>
+      <path d="M110 192 L232 96 L354 192 Z" fill="#23466b"/>
+      <!-- zonnepanelen (linker dakvlak) -->
+      <g transform="translate(110 192) rotate(-38.2)">
+        <g fill="#1b3a5c" stroke="#8fb6dd" stroke-width="1.5">
+          <rect x="12" y="5" width="28" height="22"/><rect x="42" y="5" width="28" height="22"/><rect x="72" y="5" width="28" height="22"/><rect x="102" y="5" width="28" height="22"/>
+          <rect x="30" y="29" width="28" height="22"/><rect x="60" y="29" width="28" height="22"/><rect x="90" y="29" width="28" height="22"/>
+        </g>
+      </g>
+      <!-- ramen met HR++ -->
+      <g>
+        <rect x="132" y="222" width="62" height="50" rx="3" fill="#16324f"/>
+        <rect x="137" y="227" width="24" height="40" fill="#bfe1f5"/><rect x="165" y="227" width="24" height="40" fill="#bfe1f5"/>
+        <rect x="270" y="222" width="62" height="50" rx="3" fill="#16324f"/>
+        <rect x="275" y="227" width="24" height="40" fill="#bfe1f5"/><rect x="303" y="227" width="24" height="40" fill="#bfe1f5"/>
+        <path d="M140 232 l10 -4 M278 232 l10 -4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- deur -->
+      <rect x="212" y="276" width="42" height="74" rx="4" fill="#1f6b45"/>
+      <circle cx="245" cy="314" r="3" fill="#f4a340"/>
+      
+      <!-- warmtepomp -->
+      <g transform="translate(16 286)">
+        <rect width="72" height="58" rx="6" fill="#e9eef2" stroke="#16324f" stroke-width="3"/>
+        <circle cx="30" cy="29" r="19" fill="#ffffff" stroke="#16324f" stroke-width="3"/>
+        <g fill="#1f6b45"><path d="M30 29 L30 13 A16 16 0 0 1 42 20 Z"/><path d="M30 29 L44 37 A16 16 0 0 1 31 45 Z"/><path d="M30 29 L16 37 A16 16 0 0 1 17 19 Z"/></g>
+        <rect x="56" y="12" width="9" height="34" rx="2" fill="#16324f"/>
+        <path d="M72 30 H92" stroke="#16324f" stroke-width="4"/>
+        <rect x="4" y="58" width="8" height="8" fill="#16324f"/><rect x="60" y="58" width="8" height="8" fill="#16324f"/>
+      </g>
+      <!-- energielabel -->
+      <g transform="translate(6 70)">
+        <rect width="104" height="128" rx="10" fill="#ffffff"/>
+        <text x="12" y="22" font-family="system-ui,Segoe UI,Arial" font-size="12" font-weight="700" fill="#16324f">Energielabel</text>
+        <rect x="12" y="32" width="56" height="14" rx="2" fill="#1f8a4c"/>
+        <rect x="12" y="50" width="48" height="14" rx="2" fill="#62b346"/>
+        <rect x="12" y="68" width="40" height="14" rx="2" fill="#c7d53a"/>
+        <rect x="12" y="86" width="32" height="14" rx="2" fill="#f4d23a"/>
+        <rect x="12" y="104" width="24" height="14" rx="2" fill="#f0912b"/>
+        <path d="M74 30 h20 v18 h-20 l-8 -9 z" fill="#16324f"/>
+        <text x="80" y="44" font-family="system-ui,Segoe UI,Arial" font-size="14" font-weight="800" fill="#fff">A</text>
+      </g>
+      <!-- blaadje -->
+      <path d="M444 168 c-34 -4 -52 18 -50 46 c28 2 50 -16 50 -46 z" fill="#8fd3a6"/>
+      <path d="M396 212 c12 -14 24 -24 40 -36" stroke="#1f6b45" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
   </div>
 </div>
 
@@ -121,6 +229,7 @@
 <div class="wrap routes" id="routes">
   <div class="grid3">
     <div class="card">
+      <div class="ico"><svg viewBox="0 0 32 32" stroke="#1f6b45" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="18" height="26" rx="3"/><rect x="10" y="7" width="12" height="6" rx="1"/><path d="M11 18h.01M16 18h.01M21 18h.01M11 23h.01M16 23h.01M21 23h.01" stroke-width="3"/></svg></div>
       <div class="stap">Route 1 · Oriënteren</div>
       <h3>Bereken het zelf</h3>
       <p>Zie per maatregel de investering, subsidie, besparing en het effect op uw maandlasten.</p>
@@ -132,6 +241,7 @@
       <div class="acties"><a class="btn btn-groen" href="#berekenen">Naar de rekentools</a></div>
     </div>
     <div class="card">
+      <div class="ico"><svg viewBox="0 0 32 32" stroke="#1f6b45" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 5.5a6 6 0 0 0-7.6 7.6L4.5 21.5a2.5 2.5 0 0 0 3.5 3.5l8.4-8.4a6 6 0 0 0 7.6-7.6l-3.7 3.7-3-.5-.5-3z"/></svg></div>
       <div class="stap">Route 2 · Zelf regelen</div>
       <h3>Kies uw meester</h3>
       <p>U weet wat u wilt en regelt het zelf met een vakspecialist. Met kortingscode.</p>
@@ -143,6 +253,7 @@
       <div class="acties"><a class="btn btn-groen" href="#meesters">Bekijk de meesters</a></div>
     </div>
     <div class="card">
+      <div class="ico"><svg viewBox="0 0 32 32" stroke="#1f6b45" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="24" rx="2"/><path d="M12 5V3h8v2"/><path d="M11 13l2 2 4-4M11 21l2 2 4-4" stroke="#e8892b"/><path d="M20 14h2M20 22h2"/></svg></div>
       <div class="stap">Route 3 · Ontzorgd</div>
       <h3>Alles in één keer geregeld</h3>
       <p>Eén aanspreekpunt van advies en offertes tot uitvoering, subsidie en nieuw energielabel.</p>
@@ -225,39 +336,85 @@
     <p class="lead">Weet u wat u wilt? Neem direct contact op met een van onze meesters en vermeld de kortingscode bij uw aanvraag.</p>
     <div class="meesters">
       <div class="meester">
+        <svg class="illu" viewBox="0 0 240 120" role="img" aria-label="Doorsnede van een geïsoleerde muur"><rect width="240" height="120" fill="#e8f3ec"/><rect x="60" y="18" width="34" height="88" fill="#16324f"/>
+<g stroke="#2b5079" stroke-width="2"><path d="M60 32h34M60 46h34M60 60h34M60 74h34M60 88h34M77 18v14M77 46v14M77 74v14M68 32v14M86 32v14M68 60v14M86 60v14M68 88v18M86 88v18"/></g>
+<rect x="94" y="18" width="44" height="88" fill="#f8c77e"/>
+<path d="M98 24 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12 M112 24 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12 M126 24 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12 q8 6 0 12 q-8 6 0 12" stroke="#e8892b" stroke-width="2" fill="none"/>
+<rect x="138" y="18" width="14" height="88" fill="#ffffff" stroke="#dfe6e2"/>
+<g stroke="#e8892b" stroke-width="3" fill="none" stroke-linecap="round"><path d="M196 44 h-28 m8 -8 l-8 8 l8 8"/><path d="M196 76 h-28 m8 -8 l-8 8 l8 8"/></g>
+<text x="196" y="100" text-anchor="middle" font-family="system-ui,Arial" font-size="11" font-weight="700" fill="#1f6b45"><tspan x="196">warmte</tspan><tspan x="196" dy="13">blijft binnen</tspan></text></svg>
+        <div class="inhoud">
         <div class="vak">Isolatie</div>
         <h3>Meester in isolatie</h3>
         <p>Bodem-, vloer-, dak- en spouwmuurisolatie.</p>
         <div class="code"><span>Hypotheekbos50B</span><button data-code="Hypotheekbos50B">Kopieer</button></div>
         <a class="link" href="https://lammertinkisolatie.nl/" target="_blank" rel="noopener">Lees meer →</a>
+        </div>
       </div>
       <div class="meester">
+        <svg class="illu" viewBox="0 0 240 120" role="img" aria-label="Warmtepomp aangesloten op een woning"><rect width="240" height="120" fill="#e8f3ec"/><rect x="40" y="34" width="96" height="66" rx="8" fill="#fff" stroke="#16324f" stroke-width="3"/>
+<circle cx="78" cy="67" r="22" fill="#fff" stroke="#16324f" stroke-width="3"/>
+<g fill="#1f6b45"><path d="M78 67 L78 48 A19 19 0 0 1 93 57 Z"/><path d="M78 67 L95 76 A19 19 0 0 1 80 86 Z"/><path d="M78 67 L61 77 A19 19 0 0 1 62 56 Z"/></g>
+<rect x="110" y="46" width="14" height="42" rx="3" fill="#16324f"/>
+<rect x="46" y="100" width="10" height="8" fill="#16324f"/><rect x="120" y="100" width="10" height="8" fill="#16324f"/>
+<path d="M136 60 H160 V80 H182" stroke="#e8892b" stroke-width="4" fill="none"/><path d="M136 74 H152 V90 H182" stroke="#4fa3d1" stroke-width="4" fill="none"/>
+<path d="M176 66 L200 46 L224 66 V104 H176 Z" fill="#fff" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M194 104 v-16 h12 v16" fill="#1f6b45"/></svg>
+        <div class="inhoud">
         <div class="vak">Warmtepompen</div>
-        <h3>Meester in aard- en luchtwarmtepompen</h3>
+        <h3>Meester in aard- en lucht&shy;warmte&shy;pompen</h3>
         <p>BKL Installatietechniek: specialist in aardwarmte en luchtwarmte.</p>
         <div class="code"><span>Hypotheekbos50C</span><button data-code="Hypotheekbos50C">Kopieer</button></div>
         <a class="link" href="https://bkl-installatietechniek.nl/" target="_blank" rel="noopener">Lees meer →</a>
+        </div>
       </div>
       <div class="meester">
+        <svg class="illu" viewBox="0 0 240 120" role="img" aria-label="Zonnepanelen en thuisbatterij"><rect width="240" height="120" fill="#e8f3ec"/><circle cx="196" cy="30" r="14" fill="#f4a340"/>
+<g stroke="#f4a340" stroke-width="3" stroke-linecap="round"><path d="M196 8v-4M196 52v4M174 30h-4M218 30h4M181 15l-3-3M211 45l3 3M211 15l3-3M181 45l-3 3"/></g>
+<g transform="translate(40 40) skewX(-18)"><rect width="110" height="58" fill="#1b3a5c" rx="2"/>
+<g stroke="#8fb6dd" stroke-width="1.5"><path d="M27.5 0v58M55 0v58M82.5 0v58M0 19h110M0 39h110"/></g></g>
+<path d="M58 98 l-6 14 M118 98 l6 14" stroke="#16324f" stroke-width="4" stroke-linecap="round"/>
+<rect x="168" y="66" width="34" height="44" rx="5" fill="#fff" stroke="#16324f" stroke-width="3"/><rect x="178" y="61" width="14" height="6" rx="2" fill="#16324f"/>
+<path d="M188 74 l-8 14 h9 l-4 12 12-17 h-9 l5-9z" fill="#1f6b45"/></svg>
+        <div class="inhoud">
         <div class="vak">Zonne-energie</div>
         <h3>Meester in zonnepanelen &amp; thuisbatterijen</h3>
         <p>Zonnepanelen, laadpaal, groepenkast of een thuisbatterij.</p>
         <div class="code"><span>Hypotheekbos50D</span><button data-code="Hypotheekbos50D">Kopieer</button></div>
         <a class="link" href="https://www.solarconcept.nl/" target="_blank" rel="noopener">Lees meer →</a>
+        </div>
       </div>
       <div class="meester">
+        <svg class="illu" viewBox="0 0 240 120" role="img" aria-label="Kunststof kozijn met isolerende beglazing"><rect width="240" height="120" fill="#e8f3ec"/><rect x="70" y="14" width="100" height="94" rx="4" fill="#ffffff" stroke="#16324f" stroke-width="4"/>
+<rect x="80" y="24" width="36" height="74" fill="#bfe1f5" stroke="#16324f" stroke-width="3"/><rect x="124" y="24" width="36" height="74" fill="#bfe1f5" stroke="#16324f" stroke-width="3"/>
+<rect x="84" y="28" width="28" height="66" fill="none" stroke="#fff" stroke-width="2"/><rect x="128" y="28" width="28" height="66" fill="none" stroke="#fff" stroke-width="2"/>
+<path d="M88 40 l12-6 M132 40 l12-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<rect x="112" y="56" width="4" height="12" rx="1" fill="#e8892b"/>
+<rect x="64" y="106" width="112" height="6" rx="2" fill="#16324f"/>
+<text x="182" y="40" font-family="system-ui,Arial" font-size="12" font-weight="800" fill="#1f6b45">HR++</text></svg>
+        <div class="inhoud">
         <div class="vak">Kozijnen</div>
         <h3>Meester in kozijnen</h3>
         <p>Kunststof kozijnen en dakkapellen, duurzaam en goed geïsoleerd. Vraag naar Wouter of een van zijn collega's.</p>
         <div class="code"><span>Hypotheekbos50E</span><button data-code="Hypotheekbos50E">Kopieer</button></div>
         <a class="link" href="https://kunststofkozijn.nu/" target="_blank" rel="noopener">Lees meer →</a>
+        </div>
       </div>
       <div class="meester">
+        <svg class="illu" viewBox="0 0 240 120" role="img" aria-label="Woning met geïsoleerde aanbouw"><rect width="240" height="120" fill="#e8f3ec"/><path d="M40 56 L90 18 L140 56 V104 H40 Z" fill="#fff" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="60" y="66" width="22" height="20" fill="#bfe1f5" stroke="#16324f" stroke-width="2"/><rect x="98" y="72" width="22" height="32" fill="#1f6b45"/>
+<rect x="140" y="60" width="64" height="44" fill="#e8f3ec" stroke="#1f6b45" stroke-width="3" stroke-dasharray="6 4"/>
+<rect x="136" y="54" width="72" height="8" rx="2" fill="#1f6b45"/>
+<rect x="152" y="70" width="40" height="26" fill="#bfe1f5" stroke="#1f6b45" stroke-width="2"/>
+<rect x="22" y="104" width="200" height="4" rx="2" fill="#16324f"/>
+<text x="150" y="40" font-family="system-ui,Arial" font-size="12" font-weight="800" fill="#e8892b">in 5 dagen</text></svg>
+        <div class="inhoud">
         <div class="vak">Aanbouw</div>
         <h3>Meester in geïsoleerde aanbouw</h3>
         <p>Aanbouw in 5 dagen. Configureer uw eigen aanbouw en zie direct de kosten.</p>
         <div class="code"><span>Hypotheekbos50A</span><button data-code="Hypotheekbos50A">Kopieer</button></div>
         <a class="link" href="http://www.deprefabriek.nl" target="_blank" rel="noopener">Lees meer →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -287,6 +444,15 @@
         <p><b>Tarieven:</b> op aanvraag; zie de actuele tarieven op positiefwonen.nl.</p>
       </div>
       <div class="card">
+        <svg class="kaart-illu" viewBox="0 0 340 150" role="img" aria-label="Adviseur met checklist bij een woning">
+<rect width="340" height="150" rx="12" fill="#e8f3ec"/>
+<path d="M40 74 L100 30 L160 74 V130 H40 Z" fill="#fff" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/>
+<rect x="60" y="84" width="24" height="22" fill="#bfe1f5" stroke="#16324f" stroke-width="2"/><rect x="108" y="96" width="24" height="34" fill="#1f6b45"/>
+<g transform="translate(196 22)"><rect width="104" height="112" rx="8" fill="#fff" stroke="#16324f" stroke-width="3"/><rect x="34" y="-6" width="36" height="14" rx="4" fill="#16324f"/>
+<g stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30l5 5 9-9M14 56l5 5 9-9M14 82l5 5 9-9" stroke="#1f6b45"/></g>
+<g fill="#dfe6e2"><rect x="38" y="26" width="52" height="8" rx="4"/><rect x="38" y="52" width="44" height="8" rx="4"/><rect x="38" y="78" width="48" height="8" rx="4"/></g></g>
+<path d="M168 80 h20" stroke="#e8892b" stroke-width="4" stroke-linecap="round"/><path d="M180 72 l8 8 -8 8" stroke="#e8892b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
         <h3>Direct starten</h3>
         <p>Plan een digitaal consult of maak een afspraak voor een huisbezoek.</p>
         <div class="acties">
@@ -299,9 +465,14 @@
 
 <section>
   <div class="wrap">
+    <div class="fin">
+    <svg viewBox="0 0 150 130" role="img" aria-label="Woning met euroteken"><rect width="150" height="130" rx="14" fill="#e8f3ec"/><path d="M30 64 L75 28 L120 64 V110 H30 Z" fill="#fff" stroke="#16324f" stroke-width="3" stroke-linejoin="round"/><circle cx="75" cy="80" r="20" fill="#1f6b45"/><text x="75" y="88" text-anchor="middle" font-family="system-ui,Arial" font-size="22" font-weight="800" fill="#fff">€</text><path d="M112 20 c-16 -2 -24 8 -23 21 c13 1 23 -7 23 -21z" fill="#8fd3a6"/></svg>
+    <div>
     <h2>Verduurzamen financieren?</h2>
     <p class="lead">Wilt u de maatregelen meefinancieren in uw hypotheek of via een duurzaamheidslening? Een onafhankelijk adviseur rekent uw mogelijkheden door.</p>
     <a class="btn btn-groen" href="https://groene-hypotheekadviseur.hypotheekbos.nl/l/SlOUo5bMdE?range=15&country=NL&view=list&page=1" target="_blank" rel="noopener">Vind een groene hypotheekadviseur</a>
+    </div>
+    </div>
   </div>
 </section>
 
