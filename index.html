@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meesters in verduurzamen – zelf regelen of alles in één keer</title>
+<meta name="description" content="Woning verduurzamen: bereken het zelf, regel het zelf met een meester, of laat alles in één keer regelen.">
+<style>
+  :root{
+    --groen:#1f6b45; --groen-d:#154d31; --groen-l:#e8f3ec;
+    --blauw:#16324f; --oranje:#e8892b;
+    --tekst:#1d2a33; --grijs:#5b6873; --lijn:#dfe6e2; --bg:#f7faf8; --wit:#fff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tekst);background:var(--bg);line-height:1.55}
+  a{color:var(--groen)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header.top{background:var(--wit);border-bottom:1px solid var(--lijn);position:sticky;top:0;z-index:10}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{font-weight:800;font-size:1.15rem;color:var(--groen-d);text-decoration:none;letter-spacing:-.01em}
+  .logo span{color:var(--oranje)}
+  nav a{margin-left:18px;text-decoration:none;color:var(--tekst);font-size:.95rem}
+  nav a:hover{color:var(--groen)}
+  @media(max-width:760px){nav{display:none}}
+
+  .hero{background:linear-gradient(135deg,var(--groen-d),var(--groen));color:#fff;padding:64px 0 88px}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 14px;max-width:760px}
+  .hero p{font-size:1.1rem;max-width:680px;opacity:.92;margin:0 0 28px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem}
+  .btn-oranje{background:var(--oranje);color:#fff}
+  .btn-oranje:hover{background:#d17722}
+  .btn-licht{border-color:rgba(255,255,255,.7);color:#fff;margin-left:8px}
+  .btn-groen{background:var(--groen);color:#fff}
+  .btn-groen:hover{background:var(--groen-d)}
+  .btn-rand{border-color:var(--groen);color:var(--groen);background:#fff}
+
+  .routes{margin-top:-56px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--wit);border:1px solid var(--lijn);border-radius:var(--radius);padding:26px;box-shadow:0 6px 24px rgba(22,50,79,.06);display:flex;flex-direction:column}
+  .card .stap{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--oranje)}
+  .card h3{margin:6px 0 8px;font-size:1.3rem;color:var(--blauw)}
+  .card p{margin:0 0 14px;color:var(--grijs)}
+  .card ul{margin:0 0 18px;padding-left:18px}
+  .card .acties{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+
+  section{padding:64px 0}
+  h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--blauw);margin:0 0 8px}
+  .lead{color:var(--grijs);max-width:720px;margin:0 0 32px}
+
+  /* Keuzehulp */
+  .keuze{background:var(--wit);border:1px solid var(--lijn);border-radius:var(--radius);padding:28px}
+  .vraag{margin-bottom:22px}
+  .vraag b{display:block;margin-bottom:10px}
+  .opties{display:flex;flex-wrap:wrap;gap:8px}
+  .opties button{border:1.5px solid var(--lijn);background:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font:inherit;color:var(--tekst)}
+  .opties button[aria-pressed="true"]{border-color:var(--groen);background:var(--groen-l);color:var(--groen-d);font-weight:600}
+  .advies{display:none;margin-top:8px;padding:20px;border-radius:12px;background:var(--groen-l);border-left:5px solid var(--groen)}
+  .advies.toon{display:block}
+  .advies h4{margin:0 0 6px;color:var(--groen-d);font-size:1.15rem}
+
+  /* Meesters */
+  .meesters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .meester{background:var(--wit);border:1px solid var(--lijn);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .meester .vak{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--groen)}
+  .meester h3{margin:6px 0 6px;font-size:1.1rem;color:var(--blauw)}
+  .meester p{margin:0 0 14px;color:var(--grijs);font-size:.95rem}
+  .code{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px dashed var(--groen);border-radius:10px;padding:8px 10px}
+  .code span{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--groen-d)}
+  .code button{border:0;background:var(--groen);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+  .meester .link{margin-top:10px;font-size:.92rem;font-weight:600}
+
+  /* Stappen */
+  .stappen{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
+  @media(max-width:900px){.stappen{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.stappen{grid-template-columns:1fr}}
+  .stappen li{counter-increment:s;background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:18px 18px 18px 60px;position:relative}
+  .stappen li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--groen);color:#fff;display:grid;place-items:center;font-weight:700}
+  .stappen b{display:block;color:var(--blauw)}
+  .stappen small{color:var(--grijs);font-size:.92rem}
+
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:800px){.tools{grid-template-columns:1fr}}
+
+  .let-op{background:#fff8ef;border:1px solid #f3d6b3;border-radius:12px;padding:16px 18px;font-size:.92rem;color:#5a4325}
+  footer{background:var(--blauw);color:#cfd9e3;padding:40px 0;font-size:.92rem}
+  footer a{color:#fff}
+  footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+  @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--blauw);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.toon{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Meesters <span>in</span> verduurzamen</a>
+    <nav>
+      <a href="#routes">Routes</a>
+      <a href="#keuzehulp">Keuzehulp</a>
+      <a href="#berekenen">Zelf berekenen</a>
+      <a href="#meesters">Meesters</a>
+      <a href="#ontzorgen">Alles geregeld</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Uw woning verduurzamen: zelf regelen of alles in één keer laten regelen</h1>
+    <p>Kies uw eigen route. Reken eerst zelf uit wat maatregelen kosten en opleveren, schakel daarna zelf een vakman in, of laat het hele traject van advies tot nieuw energielabel voor u regelen.</p>
+    <a class="btn btn-oranje" href="#keuzehulp">Welke route past bij mij?</a>
+    <a class="btn btn-licht" href="#berekenen">Eerst zelf berekenen</a>
+  </div>
+</div>
+
+<!-- DRIE ROUTES -->
+<div class="wrap routes" id="routes">
+  <div class="grid3">
+    <div class="card">
+      <div class="stap">Route 1 · Oriënteren</div>
+      <h3>Bereken het zelf</h3>
+      <p>Zie per maatregel de investering, subsidie, besparing en het effect op uw maandlasten.</p>
+      <ul>
+        <li>Rekenhulp op basis van uw adres</li>
+        <li>Gratis duurzaamheidsrapport van uw woning</li>
+        <li>Geen account nodig</li>
+      </ul>
+      <div class="acties"><a class="btn btn-groen" href="#berekenen">Naar de rekentools</a></div>
+    </div>
+    <div class="card">
+      <div class="stap">Route 2 · Zelf regelen</div>
+      <h3>Kies uw meester</h3>
+      <p>U weet wat u wilt en regelt het zelf met een vakspecialist. Met kortingscode.</p>
+      <ul>
+        <li>Isolatie, warmtepomp, zonnepanelen</li>
+        <li>Kozijnen, dakkapel, geïsoleerde aanbouw</li>
+        <li>U houdt zelf de regie</li>
+      </ul>
+      <div class="acties"><a class="btn btn-groen" href="#meesters">Bekijk de meesters</a></div>
+    </div>
+    <div class="card">
+      <div class="stap">Route 3 · Ontzorgd</div>
+      <h3>Alles in één keer geregeld</h3>
+      <p>Eén aanspreekpunt van advies en offertes tot uitvoering, subsidie en nieuw energielabel.</p>
+      <ul>
+        <li>Huisbezoek en persoonlijk advies</li>
+        <li>Coördinatie van alle maatregelen</li>
+        <li>Hulp bij subsidieaanvraag (ISDE)</li>
+      </ul>
+      <div class="acties"><a class="btn btn-groen" href="#ontzorgen">Laat het regelen</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- KEUZEHULP -->
+<section id="keuzehulp">
+  <div class="wrap">
+    <h2>Keuzehulp: welke route past bij u?</h2>
+    <p class="lead">Beantwoord drie vragen en zie direct welke route het beste aansluit.</p>
+    <div class="keuze">
+      <div class="vraag" data-v="weet">
+        <b>1. Weet u al welke maatregel(en) u wilt nemen?</b>
+        <div class="opties">
+          <button data-w="nee">Nog niet</button>
+          <button data-w="deels">Ongeveer</button>
+          <button data-w="ja">Ja, precies</button>
+        </div>
+      </div>
+      <div class="vraag" data-v="aantal">
+        <b>2. Hoeveel maatregelen verwacht u te nemen?</b>
+        <div class="opties">
+          <button data-w="1">Eén</button>
+          <button data-w="2">Twee</button>
+          <button data-w="3">Drie of meer</button>
+        </div>
+      </div>
+      <div class="vraag" data-v="tijd">
+        <b>3. Hoeveel tijd en zin heeft u om zelf te regelen?</b>
+        <div class="opties">
+          <button data-w="veel">Ik regel graag zelf</button>
+          <button data-w="weinig">Liever uit handen geven</button>
+        </div>
+      </div>
+      <div class="advies" id="advies" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZELF BEREKENEN -->
+<section id="berekenen" style="background:var(--wit)">
+  <div class="wrap">
+    <h2>Route 1 · Bereken het zelf</h2>
+    <p class="lead">Begin met inzicht. Beide tools zijn gratis en werken op basis van uw adres.</p>
+    <div class="tools">
+      <div class="card">
+        <div class="stap">PandWise</div>
+        <h3>Rekenhulp woning verduurzamen</h3>
+        <p>In een paar stappen: adres, woningkenmerken, verbruik en tarieven, maatregelen en financiering (hypotheek, krediet of Warmtefonds). U ziet per maatregel investering, subsidie, besparing en maandlasten, en kunt het rapport als PDF opslaan.</p>
+        <div class="acties">
+          <a class="btn btn-groen" href="https://pandwise.nl/woning-verduurzamen" target="_blank" rel="noopener">Start de rekenhulp</a>
+          <a class="btn btn-rand" href="https://pandwise.nl/" target="_blank" rel="noopener">Gratis woningcheck</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stap">Duurzaamheidsprofiel</div>
+        <h3>Gratis duurzaamheidsrapport</h3>
+        <p>Vul postcode en huisnummer in en download een rapport met het energieverbruik van uw woning, welke maatregelen dat verlagen en een indicatie van besparing, kosten en terugverdientijd.</p>
+        <div class="acties">
+          <a class="btn btn-groen" href="https://duurzaamheidsprofiel.nl/" target="_blank" rel="noopener">Download gratis rapport</a>
+        </div>
+      </div>
+    </div>
+    <p class="let-op" style="margin-top:20px"><b>Let op:</b> de uitkomsten van deze tools zijn indicatief. Ze zijn geen offerte, geen taxatie en geen financieel advies. Vraag voor een bindende prijs altijd een offerte aan.</p>
+  </div>
+</section>
+
+<!-- MEESTERS -->
+<section id="meesters">
+  <div class="wrap">
+    <h2>Route 2 · Zelf regelen met een meester</h2>
+    <p class="lead">Weet u wat u wilt? Neem direct contact op met een van onze meesters en vermeld de kortingscode bij uw aanvraag.</p>
+    <div class="meesters">
+      <div class="meester">
+        <div class="vak">Isolatie</div>
+        <h3>Meester in isolatie</h3>
+        <p>Bodem-, vloer-, dak- en spouwmuurisolatie.</p>
+        <div class="code"><span>Hypotheekbos50B</span><button data-code="Hypotheekbos50B">Kopieer</button></div>
+        <a class="link" href="https://lammertinkisolatie.nl/" target="_blank" rel="noopener">Lees meer →</a>
+      </div>
+      <div class="meester">
+        <div class="vak">Warmtepompen</div>
+        <h3>Meester in aard- en luchtwarmtepompen</h3>
+        <p>BKL Installatietechniek: specialist in aardwarmte en luchtwarmte.</p>
+        <div class="code"><span>Hypotheekbos50C</span><button data-code="Hypotheekbos50C">Kopieer</button></div>
+        <a class="link" href="https://bkl-installatietechniek.nl/" target="_blank" rel="noopener">Lees meer →</a>
+      </div>
+      <div class="meester">
+        <div class="vak">Zonne-energie</div>
+        <h3>Meester in zonnepanelen &amp; thuisbatterijen</h3>
+        <p>Zonnepanelen, laadpaal, groepenkast of een thuisbatterij.</p>
+        <div class="code"><span>Hypotheekbos50D</span><button data-code="Hypotheekbos50D">Kopieer</button></div>
+        <a class="link" href="https://www.solarconcept.nl/" target="_blank" rel="noopener">Lees meer →</a>
+      </div>
+      <div class="meester">
+        <div class="vak">Kozijnen</div>
+        <h3>Meester in kozijnen</h3>
+        <p>Kunststof kozijnen en dakkapellen, duurzaam en goed geïsoleerd. Vraag naar Wouter of een van zijn collega's.</p>
+        <div class="code"><span>Hypotheekbos50E</span><button data-code="Hypotheekbos50E">Kopieer</button></div>
+        <a class="link" href="https://kunststofkozijn.nu/" target="_blank" rel="noopener">Lees meer →</a>
+      </div>
+      <div class="meester">
+        <div class="vak">Aanbouw</div>
+        <h3>Meester in geïsoleerde aanbouw</h3>
+        <p>Aanbouw in 5 dagen. Configureer uw eigen aanbouw en zie direct de kosten.</p>
+        <div class="code"><span>Hypotheekbos50A</span><button data-code="Hypotheekbos50A">Kopieer</button></div>
+        <a class="link" href="http://www.deprefabriek.nl" target="_blank" rel="noopener">Lees meer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONTZORGEN -->
+<section id="ontzorgen" style="background:var(--wit)">
+  <div class="wrap">
+    <h2>Route 3 · Alles in één keer laten regelen</h2>
+    <p class="lead">Positief Wonen ontzorgt u bij het hele verduurzamingstraject, met één vast aanspreekpunt. Vooral handig als u meerdere maatregelen tegelijk wilt nemen.</p>
+    <ol class="stappen">
+      <li><b>Inventarisatiegesprek</b><small>Uw wensen, woning en budget in kaart.</small></li>
+      <li><b>Huisbezoek</b><small>Een duurzaamheidsadviseur neemt de woning op.</small></li>
+      <li><b>Advies en offertes</b><small>Persoonlijk advies met richtprijzen per maatregel.</small></li>
+      <li><b>Uitvoering en begeleiding</b><small>Coördinatie van installateurs en de ISDE-subsidieaanvraag.</small></li>
+      <li><b>Nieuw energielabel</b><small>Na afloop wordt het nieuwe label vastgelegd.</small></li>
+      <li><b>Lagere energielasten</b><small>U profiteert van een comfortabeler en zuiniger huis.</small></li>
+    </ol>
+    <div class="tools" style="margin-top:24px">
+      <div class="card">
+        <h3>Diensten</h3>
+        <ul>
+          <li><b>Advies</b>: huisbezoek, opname en persoonlijk duurzaamheidsadvies</li>
+          <li><b>Energielabel</b>: (maatwerk) energielabel voor uw woningtype</li>
+          <li><b>Begeleiding</b>: één aanspreekpunt, coördinatie en subsidieaanvraag</li>
+        </ul>
+        <p><b>Tarieven:</b> op aanvraag; zie de actuele tarieven op positiefwonen.nl.</p>
+      </div>
+      <div class="card">
+        <h3>Direct starten</h3>
+        <p>Plan een digitaal consult of maak een afspraak voor een huisbezoek.</p>
+        <div class="acties">
+          <a class="btn btn-oranje" href="https://positiefwonen.nl/" target="_blank" rel="noopener">Naar Positief Wonen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Verduurzamen financieren?</h2>
+    <p class="lead">Wilt u de maatregelen meefinancieren in uw hypotheek of via een duurzaamheidslening? Een onafhankelijk adviseur rekent uw mogelijkheden door.</p>
+    <a class="btn btn-groen" href="https://groene-hypotheekadviseur.hypotheekbos.nl/l/SlOUo5bMdE?range=15&country=NL&view=list&page=1" target="_blank" rel="noopener">Vind een groene hypotheekadviseur</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <b style="color:#fff">Meesters in verduurzamen</b>
+      <p>Een netwerk van vakmensen voor het verduurzamen van uw woning. Informatie op deze pagina is algemeen en indicatief, geen advies. Aan kortingscodes en tarieven van derden kunnen voorwaarden verbonden zijn.</p>
+    </div>
+    <div>
+      <b style="color:#fff">Tools</b><br>
+      <a href="https://pandwise.nl/woning-verduurzamen" target="_blank" rel="noopener">PandWise rekenhulp</a><br>
+      <a href="https://duurzaamheidsprofiel.nl/" target="_blank" rel="noopener">Duurzaamheidsprofiel</a>
+    </div>
+    <div>
+      <b style="color:#fff">Partners</b><br>
+      <a href="https://positiefwonen.nl/" target="_blank" rel="noopener">Positief Wonen</a><br>
+      <a href="http://www.hypotheekbos.nl" target="_blank" rel="noopener">Hypotheekbos.nl</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Kortingscode gekopieerd</div>
+
+<script>
+(function(){
+  // Keuzehulp: in-memory state, geen opslag
+  var keuze = {};
+  var ROUTES = {
+    reken: {t:'Begin met zelf berekenen', b:'U weet nog niet precies wat u wilt. Reken eerst uit wat maatregelen kosten en opleveren met de PandWise-rekenhulp of download uw gratis duurzaamheidsrapport.', href:'#berekenen', l:'Naar de rekentools'},
+    zelf:  {t:'Regel het zelf met een meester', b:'U weet wat u wilt en houdt graag zelf de regie. Neem contact op met de juiste meester en gebruik de kortingscode.', href:'#meesters', l:'Bekijk de meesters'},
+    ontz:  {t:'Laat alles in één keer regelen', b:'Bij meerdere maatregelen, of als u het liever uit handen geeft, is één aanspreekpunt van advies tot energielabel het prettigst.', href:'#ontzorgen', l:'Laat het regelen'}
+  };
+  function advies(){
+    if(!keuze.weet || !keuze.aantal || !keuze.tijd) return;
+    var r;
+    if(keuze.tijd === 'weinig' || keuze.aantal === '3') r = 'ontz';
+    else if(keuze.weet === 'nee') r = 'reken';
+    else if(keuze.weet === 'deels' && keuze.aantal !== '1') r = 'reken';
+    else r = 'zelf';
+    var x = ROUTES[r], el = document.getElementById('advies');
+    var extra = (r !== 'reken') ? ' <a href="#berekenen">Of bereken eerst zelf wat het oplevert.</a>' : '';
+    el.innerHTML = '<h4>Advies: '+x.t+'</h4><p>'+x.b+extra+'</p><a class="btn btn-groen" href="'+x.href+'">'+x.l+'</a>';
+    el.classList.add('toon');
+  }
+  document.querySelectorAll('.vraag').forEach(function(v){
+    v.querySelectorAll('button').forEach(function(b){
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        v.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed','false')});
+        b.setAttribute('aria-pressed','true');
+        keuze[v.dataset.v] = b.dataset.w;
+        advies();
+      });
+    });
+  });
+
+  // Kortingscode kopiëren
+  var toast = document.getElementById('toast');
+  document.querySelectorAll('[data-code]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = b.dataset.code;
+      var klaar = function(){ toast.classList.add('toon'); setTimeout(function(){toast.classList.remove('toon')},1500); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(c).then(klaar, function(){ window.prompt('Kopieer de code:', c); });
+      } else { window.prompt('Kopieer de code:', c); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
