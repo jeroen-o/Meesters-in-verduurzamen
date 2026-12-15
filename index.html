@@ -226,6 +226,26 @@
   footer b{color:#fff}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--blauw);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
   .toast.toon{opacity:1}
+
+  /* Afspraak */
+  .afspraak{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:start}
+  .afspraak>*{min-width:0}
+  @media(max-width:900px){.afspraak{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){.afspraak form .rij2{grid-template-columns:1fr}}
+  .veld textarea{width:100%;padding:10px 12px;border:1.5px solid var(--lijn);border-radius:10px;font:inherit;min-height:90px;resize:vertical}
+  .veld input[type=email],.veld input[type=tel]{width:100%;padding:10px 12px;border:1.5px solid var(--lijn);border-radius:10px;font:inherit;background:#fff}
+  .veld .fout{display:none;color:#b4471a;font-size:.84rem;margin-top:4px}
+  .veld.ongeldig input{border-color:#b4471a}
+  .veld.ongeldig .fout{display:block}
+  .keuzes{display:flex;flex-wrap:wrap;gap:8px}
+  .keuzes label{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--lijn);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:.92rem;font-weight:500;margin:0;background:#fff}
+  .keuzes label:has(input:checked){border-color:var(--groen);background:var(--groen-l)}
+  .keuzes input{accent-color:var(--groen)}
+  .veld label.akkoord,.akkoord{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--grijs);font-weight:400!important}
+  .akkoord input{margin-top:3px;accent-color:var(--groen);width:18px;height:18px;flex:none}
+  .bedankt{display:none;text-align:center;padding:34px 22px}
+  .bedankt.toon{display:block}
+  .bedankt .vink{width:72px;height:72px;border-radius:50%;background:var(--groen);display:grid;place-items:center;margin:0 auto 16px}
 </style>
 </head>
 <body>
@@ -243,7 +263,7 @@
       <a href="#meesters">Meesters</a>
       <a href="#vve">VvE</a>
       <a href="#faq">Vragen</a>
-      <a class="cta" href="#ontzorgen">Laat het regelen</a>
+      <a class="cta" href="#afspraak">Gratis consult</a>
     </nav>
   </div>
 </header>
@@ -484,7 +504,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
           <button class="btn btn-groen btn-klein" id="c-print">Rapport printen / opslaan als PDF</button>
           <a class="btn btn-rand btn-klein" href="#meesters">Offerte bij een meester</a>
-          <a class="btn btn-rand btn-klein" href="#ontzorgen">Laat het regelen</a>
+          <a class="btn btn-oranje btn-klein" href="#afspraak">Plan gratis consult</a>
         </div>
         <p class="let-op" style="margin-top:18px"><b>Indicatie, geen offerte of advies.</b> Bedragen zijn landelijke gemiddelden van Milieu Centraal (incl. btw, prijspeil 2026) voor een gemiddelde woning van dit type. De werkelijke kosten en besparing hangen af van uw woning, uw verbruik en de offerte. Besparingen per maatregel zijn los berekend; bij een combinatie van maatregelen is de totale besparing meestal lager dan de optelsom. ISDE wordt pas na uitvoering uitgekeerd en alleen zolang er budget is. Voor financieringsadvies: <a href="https://groene-hypotheekadviseur.hypotheekbos.nl/l/SlOUo5bMdE?range=15&country=NL&view=list&page=1" target="_blank" rel="noopener">vind een groene hypotheekadviseur</a>.</p>
       </div>
@@ -849,7 +869,64 @@
 </svg>
         <h3>Direct starten – gratis consult</h3>
         <p>Plan een gratis digitaal consult of maak een afspraak voor een huisbezoek.</p>
-        <div class="acties"><a class="btn btn-oranje" href="https://positiefwonen.nl/" target="_blank" rel="noopener">Naar Positief Wonen</a></div>
+        <div class="acties"><a class="btn btn-oranje" href="#afspraak">Plan gratis consult</a><a class="btn btn-rand" href="https://positiefwonen.nl/" target="_blank" rel="noopener">Naar Positief Wonen</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFSPRAAK -->
+<section id="afspraak">
+  <div class="wrap afspraak">
+    <div>
+      <div class="kicker">Gratis consult</div>
+      <h2>Plan direct een gratis consult</h2>
+      <p class="lead" style="margin-bottom:18px">Laat uw gegevens achter voor een gratis digitaal consult of een afspraak voor een huisbezoek. Een duurzaamheidsadviseur van Positief Wonen neemt binnen 24 uur contact met u op.</p>
+      <ul class="check">
+        <li>Persoonlijk advies over de beste volgorde van maatregelen</li>
+        <li>Inzicht in subsidie (ISDE) en financieringsmogelijkheden</li>
+        <li>Vrijblijvend: u beslist zelf of u verder gaat</li>
+      </ul>
+      <p class="info">Liever direct mailen? Stuur een e-mail naar <a href="mailto:info@positiefwonen.nl">info@positiefwonen.nl</a>.</p>
+    </div>
+    <div class="paneel">
+      <form id="afspraak-form" novalidate>
+        <div class="veld"><span class="lbl">Ik wil graag</span>
+          <div class="keuzes">
+            <label><input type="radio" name="soort" value="Gratis digitaal consult" checked> Gratis digitaal consult</label>
+            <label><input type="radio" name="soort" value="Afspraak voor een huisbezoek"> Huisbezoek</label>
+          </div>
+        </div>
+        <div class="veld"><label for="a-naam">Naam *</label><input type="text" id="a-naam" autocomplete="name" required><div class="fout">Vul uw naam in.</div></div>
+        <div class="rij2">
+          <div class="veld"><label for="a-mail">E-mailadres *</label><input type="email" id="a-mail" autocomplete="email" required><div class="fout">Vul een geldig e-mailadres in.</div></div>
+          <div class="veld"><label for="a-tel">Telefoonnummer *</label><input type="tel" id="a-tel" autocomplete="tel" required><div class="fout">Vul een geldig telefoonnummer in.</div></div>
+        </div>
+        <div class="rij2">
+          <div class="veld"><label for="a-pc">Postcode</label><input type="text" id="a-pc" autocomplete="postal-code" placeholder="1234 AB"></div>
+          <div class="veld"><label for="a-hn">Huisnummer</label><input type="text" id="a-hn" placeholder="12a"></div>
+        </div>
+        <div class="veld"><span class="lbl">Interesse in</span>
+          <div class="keuzes" id="a-interesse">
+            <label><input type="checkbox" value="Isolatie"> Isolatie</label>
+            <label><input type="checkbox" value="Warmtepomp"> Warmtepomp</label>
+            <label><input type="checkbox" value="Zonnepanelen"> Zonnepanelen</label>
+            <label><input type="checkbox" value="Energielabel"> Energielabel</label>
+            <label><input type="checkbox" value="Financiering"> Financiering</label>
+          </div>
+        </div>
+        <div class="veld"><label for="a-opm">Vraag of opmerking</label><textarea id="a-opm"></textarea></div>
+        <div class="veld"><label class="akkoord"><input type="checkbox" id="a-check"> Voeg de uitkomst van mijn bespaarcheck toe aan de aanvraag.</label></div>
+        <div class="veld" id="a-akk-veld"><label class="akkoord"><input type="checkbox" id="a-akkoord"> Ik geef toestemming om mijn gegevens door te sturen naar Positief Wonen, zodat zij contact met mij opnemen over deze aanvraag. *</label><div class="fout">Geef toestemming om de aanvraag te versturen.</div></div>
+        <button type="submit" class="btn btn-oranje" style="width:100%">Verstuur aanvraag</button>
+        <p style="font-size:.82rem;color:var(--grijs);margin:10px 0 0">Na verzenden opent uw e-mailprogramma met een kant-en-klaar bericht aan info@positiefwonen.nl. Klik daar op verzenden. Deze website slaat uw gegevens niet op.</p>
+      </form>
+      <div class="bedankt" id="bedankt" role="status" aria-live="polite" tabindex="-1">
+        <div class="vink"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 style="margin:0 0 8px;font-size:1.4rem">Bedankt voor uw aanvraag!</h3>
+        <p style="margin:0 0 6px">We nemen binnen 24 uur contact met u op.</p>
+        <p style="color:var(--grijs);font-size:.9rem;margin:0 0 18px">Vergeet niet de e-mail in uw e-mailprogramma te verzenden. Is het niet geopend? <a href="mailto:info@positiefwonen.nl" id="bedankt-mail">Open de e-mail opnieuw</a> of mail naar info@positiefwonen.nl.</p>
+        <button class="btn btn-rand btn-klein" id="opnieuw" type="button">Nieuwe aanvraag</button>
       </div>
     </div>
   </div>
@@ -1163,6 +1240,38 @@
     laatste = {rijen:rijen, tot:tot, opm:opm, fin:html, type:$('c-type').selectedOptions[0].text, gas:gas};
   }
   bereken();
+
+  // Afspraakformulier: opent e-mail naar Positief Wonen en toont bedankt (geen opslag)
+  var af = $('afspraak-form'), bd = $('bedankt');
+  function veldFout(id, fout){ $(id).closest('.veld').classList.toggle('ongeldig', fout); return fout; }
+  af.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var naam = $('a-naam').value.trim(), mail = $('a-mail').value.trim(), tel = $('a-tel').value.trim();
+    var f = false;
+    f = veldFout('a-naam', !naam) || f;
+    f = veldFout('a-mail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) || f;
+    f = veldFout('a-tel', tel.replace(/[^0-9]/g,'').length < 9) || f;
+    f = veldFout('a-akkoord', !$('a-akkoord').checked) || f;
+    if(f){ var e = af.querySelector('.ongeldig input'); if(e) e.focus(); return; }
+    var soort = af.querySelector('input[name=soort]:checked').value;
+    var inter = Array.prototype.map.call(af.querySelectorAll('#a-interesse input:checked'), function(i){return i.value;});
+    var adres = ($('a-pc').value.trim()+' '+$('a-hn').value.trim()).trim();
+    var r = ['Aanvraag: '+soort, '', 'Naam: '+naam, 'E-mail: '+mail, 'Telefoon: '+tel];
+    if(adres) r.push('Adres: '+adres);
+    if(inter.length) r.push('Interesse: '+inter.join(', '));
+    if($('a-opm').value.trim()) r.push('', 'Vraag/opmerking:', $('a-opm').value.trim());
+    if($('a-check').checked && laatste && laatste.rijen.length){
+      r.push('', 'Bespaarcheck ('+laatste.type+'):');
+      laatste.rijen.forEach(function(x){ r.push('- '+x.n+': investering '+eur(x.k)+', subsidie '+eur(x.s)+', besparing '+eur(x.e)+'/jaar'); });
+      r.push('Totaal: investering '+eur(laatste.tot.k)+', subsidie '+eur(laatste.tot.s)+', besparing '+eur(laatste.tot.e)+'/jaar');
+    }
+    r.push('', 'Verstuurd via meesters-in-verduurzamen.nl');
+    var href = 'mailto:info@positiefwonen.nl?subject='+encodeURIComponent(soort+' via Meesters in verduurzamen – '+naam)+'&body='+encodeURIComponent(r.join('\n'));
+    $('bedankt-mail').href = href;
+    var a = document.createElement('a'); a.href = href; a.target = '_top'; document.body.appendChild(a); a.click(); a.remove();
+    af.style.display = 'none'; bd.classList.add('toon'); bd.focus();
+  });
+  $('opnieuw').addEventListener('click', function(){ af.reset(); af.style.display=''; bd.classList.remove('toon'); });
 
   // Rapport printen via nieuw venster (werkt ook in iframes/Google Sites)
   $('c-print').addEventListener('click', function(){
